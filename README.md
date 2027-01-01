@@ -5,7 +5,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Version](https://img.shields.io/badge/version-0.1.0-teal)
 ![Implementation](https://img.shields.io/badge/implementation-Rust%20std--only-orange)
-![Tests](https://img.shields.io/badge/tests-22%2F22-brightgreen)
+![Tests](https://img.shields.io/badge/tests-34%2F34-brightgreen)
 ![Scope](https://img.shields.io/badge/scope-experiment-blue)
 
 ![Animated demo](demo.gif)
@@ -19,7 +19,7 @@ A programming language is not enough for an AI agent that must work for years. I
 ![Visual guide](assets/guide.png)
 
 ```bash
-cargo test --release   # 22 passed, 0 failed
+cargo test --release   # 34 passed, 0 failed
 cargo run --release
 ```
 
@@ -81,7 +81,7 @@ See `examples/office-scenario.rs` (same as `src/main.rs`) for a full office-styl
 ## Project structure
 
 ```text
-src/lib.rs        six components + 22 tests
+src/lib.rs        nine components + 34 tests
 src/main.rs       runnable office scenario
 examples/         office-scenario.rs
 assets/           banner, architecture, comparison, guide
@@ -89,17 +89,32 @@ docs/guide.md     visual guide in text
 tools/            make_assets.py (original visuals)
 ```
 
-## Vision: agents for everyone, 50 years forward
+## Vision & Mission: agents for everyone, 50 years forward
 
-Make AI agents evolve into mass-produced robot AI agents — faster and
-cheaper — so people with little money also enjoy this progress. Used phones
-as the reference device, open source, energy/token frugality, offline-first,
-Indonesian and regional languages first, money/KYC never auto-granted,
-self-repair, open standards. Cost figures are honest **targets**, never
-promises. Full staged roadmap (1/5/10/25/50 years, risks + mitigations):
-[docs/roadmap-50-tahun.md](docs/roadmap-50-tahun.md). Component 7 ships the
-first tested pieces: low-end device profiles with saver mode, an
-offline-first queue, and per-task cost estimates.
+**Vision.** AI agents that evolve 50 years ahead of today — agents that
+repair and improve themselves, live embedded in each user's own laptop or
+PC (local-first, the user's data belongs to the user), and follow a
+revolutionary, measured evolution plan: every generation must prove it is
+better with tests and evidence, or it rolls back. Mass-produced, fast, and
+cheap, so people with little money enjoy this progress too.
+
+**Mission.** (1) Automatic self-evolution first — score, propose, build,
+test, keep only if measurably better, human keeps publish approval,
+money/KYC never automatic. (2) Self-repair inside a sandbox, verified and
+audit-logged. (3) Embedded in the user's own laptop/PC: Windows/Linux
+installer, offline-first, generation updates with backup + rollback, no
+private data sent anywhere, token/energy frugal. (4) Revolutionary staged
+roadmap 1/5/10/25/50 years. (5) For everyone: open source, Indonesian and
+regional languages first, used hardware as reference, honest cost
+**targets**, never promises.
+
+Full vision & mission (English + Bahasa Indonesia) and the self-host
+technical plan: [docs/visi-misi.md](docs/visi-misi.md). Staged roadmap:
+[docs/roadmap-50-tahun.md](docs/roadmap-50-tahun.md). Tested today:
+component 7 low-end profiles/offline queue/cost estimates, component 8
+automatic self-evolution loop, component 9 self-host profile, device
+readiness, and generation update plan (refuses without backup + passing
+tests + human approval; works offline with a local package).
 
 ## Roadmap
 
@@ -111,7 +126,7 @@ offline-first queue, and per-task cost estimates.
 
 ## FAQ
 
-**Is this production-ready?** No. It is a tested experiment (22/22) that makes the six needs concrete and runnable today.
+**Is this production-ready?** No. It is a tested experiment (34/34) that makes the six needs concrete and runnable today.
 
 **Why not just a better language?** Language expresses intent; these primitives govern memory, proof, coordination, permission, planning and accountability around it. Companion project: [Nadi](https://github.com/Alkhasyyatulloh/nadi-lang).
 
