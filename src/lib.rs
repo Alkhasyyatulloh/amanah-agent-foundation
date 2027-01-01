@@ -258,6 +258,54 @@ impl EvolutionLoop {
     }
 }
 
+// ---------- 9. Self-hosted resident agent: user's own laptop/PC ----------
+// Vision (Al, 1 Jan 2027): the agent repairs itself, embedded in the user's
+// own laptop/PC — local-first, data belongs to the user, offline-capable,
+// generation updates with backup + rollback, permission before action.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum HostOs { Windows, Linux, MacOs, Other }
+#[derive(Clone, Debug)]
+pub struct SelfHostProfile { pub os: HostOs, pub ram_mb: u32, pub disk_free_mb: u32,
+    pub data_local_only: bool, pub offline_capable: bool }
+impl SelfHostProfile {
+    /// Minimums chosen for old hardware: 1 GB RAM, 256 MB free disk.
+    pub fn readiness(&self) -> Result<(), Vec<String>> {
+        let mut missing = vec![];
+        if self.ram_mb < 1_024 { missing.push(format!("ram {}MB < 1024MB", self.ram_mb)); }
+        if self.disk_free_mb < 256 { missing.push(format!("disk {}MB < 256MB", self.disk_free_mb)); }
+        if !self.data_local_only { missing.push("data must stay local (user-owned)".into()); }
+        if missing.is_empty() { Ok(()) } else { Err(missing) }
+    }
+    pub fn installer_name(&self) -> &'static str {
+        match self.os { HostOs::Windows => "amanah-setup.msi (or portable zip)",
+            HostOs::Linux => "amanah-linux.tar.gz (or AppImage)",
+            HostOs::MacOs => "amanah-macos.zip", HostOs::Other => "build from source (cargo)" }
+    }
+}
+/// Generation update on the user's device. Applies only with backup +
+/// passing tests + human approval; works offline if the package is local.
+#[derive(Clone, Debug)]
+pub struct UpdatePlan { pub from_generation: u32, pub to_generation: u32,
+    pub backup_ready: bool, pub tests_pass: bool, pub human_approved: bool,
+    pub package_local: bool, pub online: bool }
+impl UpdatePlan {
+    pub fn steps(&self) -> Vec<&'static str> {
+        vec!["backup current generation", "run full test suite",
+            "measured score must improve", "human approves",
+            "switch generation", "verify audit log intact",
+            "rollback to backup on any failure"]
+    }
+    pub fn can_apply(&self) -> Result<(), Vec<String>> {
+        let mut blocked = vec![];
+        if self.to_generation <= self.from_generation { blocked.push("not a newer generation".into()); }
+        if !self.backup_ready { blocked.push("backup not ready".into()); }
+        if !self.tests_pass { blocked.push("tests not passing".into()); }
+        if !self.human_approved { blocked.push("human approval missing".into()); }
+        if !self.package_local && !self.online { blocked.push("offline and package not local".into()); }
+        if blocked.is_empty() { Ok(()) } else { Err(blocked) }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -355,4 +403,21 @@ mod tests {
         assert!(matches!(e.publish(false),EvolutionVerdict::RolledBack(_)));
         assert_eq!(e.publish(true),EvolutionVerdict::Kept);
         assert!(e.audit_intact()); assert!(e.audit.len()>=4); }
+    #[test] fn selfhost_old_laptop_ready(){
+        let p=SelfHostProfile{os:HostOs::Windows,ram_mb:4_096,disk_free_mb:2_048,
+            data_local_only:true,offline_capable:true};
+        assert!(p.readiness().is_ok()); assert!(p.installer_name().contains("msi")); }
+    #[test] fn selfhost_blocks_weak_or_cloud_data(){
+        let p=SelfHostProfile{os:HostOs::Linux,ram_mb:512,disk_free_mb:100,
+            data_local_only:false,offline_capable:true};
+        assert_eq!(p.readiness().unwrap_err().len(),3); }
+    fn update()->UpdatePlan{ UpdatePlan{from_generation:1,to_generation:2,
+        backup_ready:true,tests_pass:true,human_approved:true,package_local:true,online:false} }
+    #[test] fn update_applies_offline_with_local_package(){
+        assert!(update().can_apply().is_ok()); assert_eq!(update().steps().len(),7); }
+    #[test] fn update_refuses_without_backup_tests_human(){
+        let mut u=update(); u.backup_ready=false; u.tests_pass=false; u.human_approved=false;
+        assert_eq!(u.can_apply().unwrap_err().len(),3);
+        let mut u2=update(); u2.package_local=false; // offline, no local package
+        assert!(u2.can_apply().is_err()); }
 }
