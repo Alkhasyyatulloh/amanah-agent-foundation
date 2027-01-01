@@ -89,6 +89,18 @@ docs/guide.md     visual guide in text
 tools/            make_assets.py (original visuals)
 ```
 
+## Vision: agents for everyone, 50 years forward
+
+Make AI agents evolve into mass-produced robot AI agents — faster and
+cheaper — so people with little money also enjoy this progress. Used phones
+as the reference device, open source, energy/token frugality, offline-first,
+Indonesian and regional languages first, money/KYC never auto-granted,
+self-repair, open standards. Cost figures are honest **targets**, never
+promises. Full staged roadmap (1/5/10/25/50 years, risks + mitigations):
+[docs/roadmap-50-tahun.md](docs/roadmap-50-tahun.md). Component 7 ships the
+first tested pieces: low-end device profiles with saver mode, an
+offline-first queue, and per-task cost estimates.
+
 ## Roadmap
 
 - Persistence for memory/board/audit (append-only file format)
