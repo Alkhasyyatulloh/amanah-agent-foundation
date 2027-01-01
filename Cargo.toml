@@ -1,0 +1,8 @@
+[package]
+name = "amanah-agent-foundation"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Verified memory, claim checks, coordination, sandbox policy, planning and identity for AI agents"
+
+[dependencies]
